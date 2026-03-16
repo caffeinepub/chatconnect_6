@@ -1,0 +1,152 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ChatConnect Green Theme */
+    --background: 0.99 0.002 145;
+    --foreground: 0.15 0.01 270;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.01 270;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.01 270;
+    --primary: 0.58 0.18 145;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.95 0.02 145;
+    --secondary-foreground: 0.3 0.05 145;
+    --muted: 0.95 0.005 270;
+    --muted-foreground: 0.52 0.02 270;
+    --accent: 0.92 0.04 145;
+    --accent-foreground: 0.3 0.1 145;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.9 0.01 270;
+    --input: 0.9 0.01 270;
+    --ring: 0.58 0.18 145;
+    --radius: 0.75rem;
+    /* Chat-specific */
+    --bubble-sent: 0.88 0.1 145;
+    --bubble-sent-foreground: 0.2 0.05 145;
+    --bubble-received: 1 0 0;
+    --bubble-received-foreground: 0.15 0.01 270;
+    --sidebar: 0.97 0.005 145;
+    --sidebar-foreground: 0.15 0.01 270;
+    --sidebar-primary: 0.58 0.18 145;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.92 0.04 145;
+    --sidebar-accent-foreground: 0.3 0.1 145;
+    --sidebar-border: 0.9 0.01 270;
+    --sidebar-ring: 0.58 0.18 145;
+    --chat-header: 0.97 0.005 145;
+    --chat-bg: 0.96 0.008 145;
+    /* charts */
+    --chart-1: 0.58 0.18 145;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.7 0.15 60;
+    --chart-4: 0.65 0.15 310;
+    --chart-5: 0.72 0.18 30;
+  }
+
+  .dark {
+    --background: 0.14 0.01 270;
+    --foreground: 0.93 0.01 270;
+    --card: 0.18 0.01 270;
+    --card-foreground: 0.93 0.01 270;
+    --popover: 0.18 0.01 270;
+    --popover-foreground: 0.93 0.01 270;
+    --primary: 0.62 0.18 145;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.22 0.02 145;
+    --secondary-foreground: 0.85 0.05 145;
+    --muted: 0.22 0.01 270;
+    --muted-foreground: 0.6 0.02 270;
+    --accent: 0.24 0.04 145;
+    --accent-foreground: 0.85 0.08 145;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.26 0.01 270;
+    --input: 0.26 0.01 270;
+    --ring: 0.62 0.18 145;
+    /* Chat-specific dark */
+    --bubble-sent: 0.35 0.12 145;
+    --bubble-sent-foreground: 0.92 0.05 145;
+    --bubble-received: 0.22 0.01 270;
+    --bubble-received-foreground: 0.93 0.01 270;
+    --sidebar: 0.12 0.01 270;
+    --sidebar-foreground: 0.93 0.01 270;
+    --sidebar-primary: 0.62 0.18 145;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.22 0.03 145;
+    --sidebar-accent-foreground: 0.85 0.08 145;
+    --sidebar-border: 0.26 0.01 270;
+    --sidebar-ring: 0.62 0.18 145;
+    --chat-header: 0.16 0.01 270;
+    --chat-bg: 0.13 0.01 270;
+    /* charts */
+    --chart-1: 0.62 0.18 145;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.7 0.15 60;
+    --chart-4: 0.65 0.15 310;
+    --chart-5: 0.72 0.18 30;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Chat bubbles */
+.bubble-sent {
+  background-color: oklch(var(--bubble-sent));
+  color: oklch(var(--bubble-sent-foreground));
+}
+.bubble-received {
+  background-color: oklch(var(--bubble-received));
+  color: oklch(var(--bubble-received-foreground));
+}
+.chat-bg {
+  background-color: oklch(var(--chat-bg));
+}
+.chat-header-bg {
+  background-color: oklch(var(--chat-header));
+}
+
+/* Scrollbar */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: oklch(var(--muted));
+  border-radius: 2px;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-150;
+}
+a,
+button {
+  @apply transition-all duration-200;
+}
